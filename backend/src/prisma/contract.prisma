@@ -1,0 +1,29 @@
+// use prisma-8
+
+model User {
+  id                 String     @id          @onCreate(uuid())
+  username           String     @unique          
+  password           String    
+  gender             Gender    
+  channelName        String
+  banner             String?
+  profilePicture     String? 
+  subscriberCount    Int        @default(0)
+  description        String? 
+  uploads            Upload[]
+}
+
+model Upload {
+  id          String      @id     @onCreate(uuid())
+  videoUrl    String
+  thumbnail   String 
+  userId      String
+  user        User        @relation(fields: [userId], references:[id])
+  createdAt   DateTime    @default(now())
+}
+
+enum Gender {
+  Male
+  Female
+  Other
+}
