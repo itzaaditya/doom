@@ -14,12 +14,13 @@ model User {
 }
 
 model Upload {
-  id          String      @id     @onCreate(uuid())
-  videoUrl    String
-  thumbnail   String 
-  userId      String
-  user        User        @relation(fields: [userId], references:[id])
-  createdAt   DateTime    @default(now())
+  id                 String      @id     @onCreate(uuid())
+  videoUrl           String
+  thumbnail          String 
+  userId             String
+  user               User        @relation(fields: [userId], references:[id])
+  createdAt          DateTime    @default(now())
+  title              String      @default("")
 }
 
 enum Gender {
